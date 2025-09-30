@@ -1,0 +1,39 @@
+@TaskTrack_HostAddress = https://localhost:7148
+
+POST {{TaskTrack_HostAddress}}/api/workertasks
+Content-Type: application/json
+
+{
+  "Title": "Assign Queue Number",
+  "Description": "Sort out the queue for this case",
+  "Status": 1,
+  "DueDate": "2025-09-30T23:59:59"
+}
+
+###
+
+GET {{TaskTrack_HostAddress}}/api/workertasks
+
+###
+
+@id=1
+GET {{TaskTrack_HostAddress}}/api/workertasks/{{id}}
+
+###
+
+PUT {{TaskTrack_HostAddress}}/api/workertasks/{{id}}
+Content-Type: application/json
+
+{
+  "Id": 1,
+  "Title": "Assign Queue Number",
+  "Description": "Sort out the queue for this case",
+  "Status": 2,
+  "DueDate": "2025-09-30T23:59:59"
+}
+
+###
+
+DELETE {{TaskTrack_HostAddress}}/api/workertasks/{{id}}
+
+###
